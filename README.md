@@ -6,7 +6,7 @@ Every fatal motor-vehicle crash in North Carolina over ten years, **14,061 crash
 
 ![Fatal crashes by hour and weekday](charts/02_heatmap_hour_weekday.png)
 
-**Live hotspot map: https://ghubganesh.github.io/carolina-crash-atlas/** (static snapshot of the dashboard; the full interactive Dash app runs locally, see below).
+**Live hotspot map: https://dhamodara-pecchetti.github.io/carolina-crash-atlas/** (static snapshot of the dashboard; the full interactive Dash app runs locally, see below).
 
 ## What is in here
 
