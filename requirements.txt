@@ -1,0 +1,14 @@
+# Versions are the ones this project was built and tested with, on Python 3.14.
+
+# Dashboard (hotspot_dashboard.py)
+dash==4.5.2
+plotly==7.2.0
+pandas==3.1.1
+numpy==2.5.5
+scikit-learn==1.9.1
+scipy==1.18.1
+
+# Notebooks only (eda.ipynb, hotspots.ipynb)
+matplotlib==3.11.2
+seaborn==0.13.2
+jupyter==1.1.1

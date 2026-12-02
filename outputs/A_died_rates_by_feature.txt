@@ -1,0 +1,71 @@
+## EJECT_G
+               death_rate  people
+unknown_or_na       0.915    5103
+ejected             0.842    2533
+not_ejected         0.329   25484
+
+## REST_G
+                    death_rate  people
+motorcyclist             0.912    2243
+helmet_code              0.884      43
+unknown_or_na            0.786    3935
+none                     0.669    7053
+belt_or_child_seat       0.267   19846
+
+## REL_ROAD
+                              death_rate  people
+Off Roadway-Location Unknown       0.750      32
+On Roadside                        0.704    7413
+Outside Trafficway                 0.662     299
+Gore                               0.647      51
+On Median                          0.510     836
+On Shoulder                        0.455     292
+On Roadway                         0.378   24099
+Continuous Left - Turn Lane        0.366      41
+
+## PER_TYP
+                                               death_rate  people
+Person on a Personal Conveyance                     1.000      35
+Bicyclist                                           0.984     258
+Pedestrian                                          0.950    2377
+Driver of a Motor Vehicle In-Transport              0.483   21013
+Passenger of a Motor Vehicle In-Transport           0.262    9311
+Occupant of a Motor Vehicle Not In- Transport       0.098      61
+
+## BODY_G
+             death_rate  people
+motorcycle        0.912    2243
+other             0.691     223
+unknown           0.476      63
+car               0.457   13020
+pickup            0.358    4648
+suv               0.326    6143
+van               0.276    1733
+large_truck       0.136    2069
+bus               0.031     261
+
+## IMPACT1
+                     death_rate  people
+Non-Collision             0.651    1262
+9 Clock Point             0.590    1007
+Reported as Unknown       0.556      45
+Right                     0.549     962
+Not Reported              0.547     214
+3 Clock Point             0.546     766
+Left                      0.524    1247
+2 Clock Point             0.433     245
+1 Clock Point             0.432     861
+Left-Front Side           0.427     565
+Right-Front Side          0.426     469
+11 Clock Point            0.421    1042
+10 Clock Point            0.396     321
+12 Clock Point            0.389   18037
+4 Clock Point             0.353     102
+Right-Back Side           0.323     220
+Undercarriage             0.323     251
+Top                       0.307      75
+8 Clock Point             0.297     155
+6 Clock Point             0.281    1892
+5 Clock Point             0.255     188
+Left-Back Side            0.244     209
+7 Clock Point             0.221     231

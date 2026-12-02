@@ -1,0 +1,1 @@
+Raw NHTSA downloads go here (git-ignored). Get FARS<year>NationalCSV.zip for 2015-2024 from https://static.nhtsa.gov/nhtsa/downloads/FARS/ , unzip each into its own folder, then run `python src/build_clean_data.py`.
