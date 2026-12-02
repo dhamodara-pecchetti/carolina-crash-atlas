@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Carolina Crash Atlas: NC fatal crash hotspots</title>
+<script src="https://cdn.plot.ly/plotly-3.0.1.min.js" charset="utf-8"></script>
+<style>
+body{margin:0;font-family:-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;color:#1f2933;background:#f4f5f7}
+.page{max-width:1300px;margin:0 auto;padding:16px 20px 40px}h1{font-size:22px;margin:0 0 4px}
+.lede,.note{color:#52606d;font-size:13px}.panel{background:#fff;border:1px solid #e1e4e8;border-radius:8px;padding:12px 16px;margin:10px 0}
+select{font-size:15px;padding:4px 8px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:10px 0}
+.card{background:#fff;border:1px solid #e1e4e8;border-radius:8px;padding:10px 14px}.v{font-size:20px;font-weight:600}.c{font-size:12px;color:#52606d}
+table{border-collapse:collapse;width:100%;font-size:13px}th,td{padding:4px 8px;border-bottom:1px solid #e1e4e8;text-align:left}td.hi{background:#fde2e1;font-weight:600}
+@media(max-width:800px){.stats{grid-template-columns:1fr 1fr}}
+</style></head><body><div class="page">
+<h1>NC fatal crash hotspots, 2015 to 2024</h1>
+<p class="lede">Static snapshot of the interactive dashboard: DBSCAN clusters (1 mile) of every fatal crash with coordinates. Pick a crash set; zoom and hover on the map. For live sliders, HDBSCAN and single years, run <code>python dashboard/hotspot_dashboard.py</code> from the <a href="https://github.com/ghubGanesh/carolina-crash-atlas">repository</a>.</p>
+<div class="panel">Crash set: <select id="set"></select></div>
+<div class="stats" id="stats"></div>
+<div class="panel" style="padding:0"><div id="map"></div></div>
+<h2 style="font-size:16px">Largest hotspots</h2><div class="panel"><div id="table"></div><p class="note" id="note"></p></div>
+</div>
+<script>
+let meta;const sel=document.getElementById('set');
+const card=(v,c)=>`<div class="card"><div class="v">${v}</div><div class="c">${c}</div></div>`;
+async function show(k){
+  const m=meta[k],fig=await (await fetch(`maps/${k}.json`)).json();
+  Plotly.react('map',fig.data,fig.layout,{responsive:true,scrollZoom:true});
+  document.getElementById('stats').innerHTML=card(m.hotspots.toLocaleString(),'hotspots (DBSCAN, 1 mile, min '+m.min+')')+
+   card(`${m.in_hotspot.toLocaleString()} of ${m.total.toLocaleString()} (${(100*m.in_hotspot/m.total).toFixed(1)}%)`,'crashes in a hotspot')+
+   card(m.widest+' mi','widest hotspot')+card(`${m.statewide.drinking.toFixed(1)}% / ${m.statewide.speeding.toFixed(1)}%`,'statewide drinking / speeding share');
+  const cols=[['hotspot','Hotspot'],['crashes','Crashes'],['deaths','Deaths'],['county','County'],['main_road','Main road'],['span_mi','Span (mi)'],['trend','Trend'],['drinking_pct','Drinking %'],['drinking_ratio','x statewide'],['speeding_pct','Speeding %'],['speeding_ratio','x statewide']];
+  document.getElementById('table').innerHTML='<table><tr>'+cols.map(c=>`<th>${c[1]}</th>`).join('')+'</tr>'+
+   m.rows.map(r=>'<tr>'+cols.map(c=>`<td class="${(c[0].endsWith('ratio')&&r[c[0]]>=1.5)?'hi':''}">${r[c[0]]}</td>`).join('')+'</tr>').join('')+'</table>';
+  document.getElementById('note').textContent='x statewide = the hotspot\'s drinking or speeding share divided by the statewide share (highlighted at 1.5x or more). FARS contains only fatal crashes, and hotspots partly reflect traffic volume.';
+}
+(async()=>{meta=await (await fetch('maps/meta.json')).json();
+ for(const k in meta){sel.add(new Option(meta[k].label,k))}
+ sel.onchange=()=>show(sel.value);show('all');})();
+</script></body></html>

@@ -6,6 +6,8 @@ Every fatal motor-vehicle crash in North Carolina over ten years, **14,061 crash
 
 ![Fatal crashes by hour and weekday](charts/02_heatmap_hour_weekday.png)
 
+**Live hotspot map: https://ghubganesh.github.io/carolina-crash-atlas/** (static snapshot of the dashboard; the full interactive Dash app runs locally, see below).
+
 ## What is in here
 
 | Stage | Where | What it does |
@@ -14,7 +16,7 @@ Every fatal motor-vehicle crash in North Carolina over ten years, **14,061 crash
 | 2. Exploratory analysis | `notebooks/01_eda_time_road_driver.ipynb`, `02_cleaning_and_eda.ipynb` | When, where and who: time-of-day clock, hour x weekday heatmap, rural vs urban, vehicle and driver profiles, restraint use. Charts are in `charts/` |
 | 3. Predictive models | `notebooks/03_drinking_speeding_models.ipynb`, `05_end_to_end_walkthrough.ipynb` | Logistic regression, tree ensembles, SVM, KNN, naive Bayes and a neural net; time-based train/test split; results in `outputs/` |
 | 4. Association rules | `notebooks/04_association_rules.ipynb` | Apriori written out by hand on 23-item "crash baskets", pruned by lift, checked for stability across 2015–19 and 2020–24 |
-| 5. Hotspot dashboard | `dashboard/hotspot_dashboard.py` | Plotly Dash app: DBSCAN / HDBSCAN clusters on a map, filters by crash type and years, hotspot table with drinking and speeding share vs the statewide rate |
+| 5. Hotspot dashboard | `dashboard/hotspot_dashboard.py` | Plotly Dash app (needs a Python server, so GitHub shows a static snapshot from `dashboard/export_static.py` in `docs/`): DBSCAN / HDBSCAN clusters on a map, filters by crash type and years, hotspot table with drinking and speeding share vs the statewide rate |
 
 ## Headline findings
 
